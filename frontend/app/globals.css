@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #3B5BDB;
+  --primary-light: #DBE4FF;
+  --primary-soft: #EDF2FF;
+  --accent: #FFA94D;
+  --accent-light: #FFF4E5;
+  --text-dark: #212529;
+  --text-mid: #495057;
+  --text-light: #868E96;
+  --bg: #FFFFFF;
+  --bg-soft: #F8F9FA;
+  --border: #DEE2E6;
+  --success: #51CF66;
+  --success-light: #D3F9D8;
+  --danger: #FA5252;
+  --danger-light: #FFE3E3;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text-dark);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text-dark);
+  font-family: "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 自定义工具类 */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(59, 91, 219, 0.25);
+}
+.btn-primary:hover {
+  background: #2F4FBF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 91, 219, 0.35);
+}
+.btn-primary:disabled {
+  background: var(--text-light);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-dark);
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.label {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.label-accent {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.label-success {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+/* 拖拽区域 */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 20px;
+  padding: 48px 32px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  background: var(--bg-soft);
+}
+.drop-zone:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.drop-zone.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.drop-zone.has-file {
+  border-color: var(--success);
+  border-style: solid;
+  background: var(--success-light);
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-soft);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #5C7CFA);
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+
+/* 加载动效 */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}

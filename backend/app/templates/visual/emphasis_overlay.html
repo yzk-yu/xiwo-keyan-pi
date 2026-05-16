@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{title}}</title>
+<style>
+:root {
+  --accent: #FFA94D;
+  --accent-light: #FFF4E5;
+  --accent-shine: #FFD896;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: transparent;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  position: relative;
+  font-family: "Noto Sans SC", "PingFang SC", -apple-system, sans-serif;
+}
+
+/* 顶部橙色条 + 揭幕展开 */
+@keyframes stripeReveal {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.top-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-shine) 50%, var(--accent) 100%);
+  transform-origin: left center;
+  animation: stripeReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 4px 20px rgba(255, 169, 77, 0.5);
+}
+
+/* 右上角重点角标 */
+@keyframes badgeFlyIn {
+  0% {
+    opacity: 0;
+    transform: translateX(80px) translateY(-30px) scale(0.5) rotate(15deg);
+  }
+  60% {
+    transform: translateX(-15px) translateY(8px) scale(1.15) rotate(-3deg);
+  }
+  80% {
+    transform: translateX(5px) translateY(-3px) scale(0.95) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1) rotate(0);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 50px;
+  right: 50px;
+  background: linear-gradient(135deg, var(--accent), #FF8C00);
+  color: white;
+  padding: 16px 28px;
+  border-radius: 100px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 12px 30px rgba(255, 169, 77, 0.5),
+              0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: badgeFlyIn 1.0s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge-star {
+  font-size: 32px;
+}
+
+/* 角标外发光脉冲 (只播 2 次) */
+@keyframes badgeGlow {
+  0%, 100% {
+    box-shadow: 0 12px 30px rgba(255, 169, 77, 0.5),
+                0 0 0 0 rgba(255, 169, 77, 0.6);
+  }
+  50% {
+    box-shadow: 0 12px 30px rgba(255, 169, 77, 0.5),
+                0 0 0 25px rgba(255, 169, 77, 0);
+  }
+}
+
+.badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  animation: badgeGlow 1.2s 1.5s ease-out 2;
+}
+
+/* 四个角光斑闪入 */
+@keyframes sparkleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 169, 77, 0.7) 0%, transparent 70%);
+  animation: sparkleIn 1.0s ease-out forwards;
+  pointer-events: none;
+}
+
+.sparkle-tl { top: 80px; left: 80px; animation-delay: 0.2s; }
+.sparkle-tr { top: 80px; right: 280px; animation-delay: 0.5s; }
+.sparkle-bl { bottom: 80px; left: 80px; animation-delay: 0.7s; }
+.sparkle-br { bottom: 80px; right: 80px; animation-delay: 0.9s; }
+</style>
+</head>
+<body>
+<div class="top-stripe"></div>
+<div class="badge">
+  <span class="badge-star">⭐</span>
+  <span>本节重点</span>
+</div>
+<div class="sparkle sparkle-tl"></div>
+<div class="sparkle sparkle-tr"></div>
+<div class="sparkle sparkle-bl"></div>
+<div class="sparkle sparkle-br"></div>
+</body>
+</html>

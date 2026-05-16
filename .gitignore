@@ -1,0 +1,68 @@
+# ===== 环境变量 / API 密钥(绝对不传) =====
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+*.key
+*.pem
+secrets.json
+credentials.json
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ===== Node / 前端 =====
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+.eslintcache
+
+# ===== 媒体 / 生成产物(体积大,无意义) =====
+storage/
+uploads/
+output_videos/
+generated_videos/
+test_output/
+temp/
+tmp/
+cache/
+*.mp4
+*.mp3
+*.wav
+*.webm
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== 数据库 =====
+*.db
+*.sqlite
+*.sqlite3
